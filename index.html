@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0B0B">
+<title>AMA STORE // ARCHIVE</title>
+<style>
+:root{--bg:#0B0B0B;--fg:#f2f2f2;--mut:#8a8a8a;--ln:#2a2a2a;--ok:#9bd17a;--warn:#e0a030;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+:root{--ph:#151515}
+html[data-theme=light]{--bg:#fff;--fg:#0B0B0B;--mut:#666;--ln:#d6d6d6;--ph:#efeeea}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--fg);font:13px/1.45 var(--mono);padding-bottom:env(safe-area-inset-bottom)}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--ln);cursor:pointer;border-radius:0}
+button:focus-visible,input:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.hd{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--ln);padding-top:env(safe-area-inset-top)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 12px}
+.logo{font-size:26px;font-weight:700;letter-spacing:-.09em;transform:skewX(-8deg);text-shadow:2px 0 0 #444}
+.ic{display:flex;gap:8px}
+.ic button{height:36px;min-width:36px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:6px}
+.ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+.srch{display:none;padding:0 12px 10px}.srch.on{display:block}
+.srch input{width:100%;height:40px;background:var(--ph);border:1px solid var(--ln);color:var(--fg);font:inherit;padding:0 12px;border-radius:0}
+.cats{display:flex;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--ln)}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;border:0;border-right:1px solid var(--ln);height:40px;padding:0 16px;color:var(--mut);letter-spacing:.08em}
+.cats button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.promo{margin:12px;border:1px solid var(--fg);padding:16px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center;background:repeating-linear-gradient(135deg,var(--bg) 0 10px,var(--ph) 10px 20px)}
+.promo b{font-size:15px;letter-spacing:.04em}.promo small{color:var(--mut);display:block;margin-top:2px}
+.promo i{font-style:normal;border:1px solid var(--fg);padding:2px 8px;white-space:nowrap}
+.meta{display:flex;justify-content:space-between;color:var(--mut);padding:0 12px 8px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--ln);border-block:1px solid var(--ln)}
+.card{background:var(--bg);position:relative;display:flex;flex-direction:column}
+.ph{position:relative;aspect-ratio:3/4;background:var(--ph);overflow:hidden;cursor:pointer}
+.ph img+img{position:absolute;inset:0;opacity:0;transition:opacity .15s}
+.ph.rear img+img{opacity:1}
+@media(hover:hover){.ph:hover img+img{opacity:1}}
+.tag{position:absolute;top:6px;left:6px;background:var(--bg);border:1px solid var(--ln);padding:1px 6px;font-size:10px;letter-spacing:.06em}
+.st{left:auto;right:6px;color:var(--ok)}.st.low{color:var(--warn)}.st.out{color:var(--mut);text-decoration:line-through}
+.fl{position:absolute;left:6px;bottom:6px;background:var(--bg);border:1px solid var(--ln);height:26px;padding:0 8px;font-size:10px}
+.info{padding:8px 10px 10px;display:flex;flex-direction:column;gap:2px}
+.info h3{font-size:12px;font-weight:600;letter-spacing:.03em}
+.info p{color:var(--mut);font-size:10px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.pr{font-weight:700}
+.add{width:34px;height:34px;font-size:18px;line-height:1;border-color:var(--fg)}
+.add:active{background:var(--fg);color:var(--bg)}
+.ft{padding:28px 12px 40px;color:var(--mut);display:flex;flex-direction:column;gap:12px}
+.ft nav{display:flex;gap:14px}.ft a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.ov{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.72);display:none}.ov.on{display:block}
+.sheet{position:absolute;inset:auto 0 0 0;max-height:94dvh;overflow:auto;background:var(--bg);border-top:1px solid var(--fg);padding:14px 12px calc(16px + env(safe-area-inset-bottom));animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}.ph img+img{transition:none}}
+.sh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.sh h2{font-size:15px}.x{width:36px;height:36px;flex:none}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--ln);border:1px solid var(--ln)}
+.pair figure{position:relative;aspect-ratio:3/4;background:#111}
+.pair figcaption{position:absolute;left:6px;bottom:6px;background:var(--bg);padding:1px 6px;font-size:10px;border:1px solid var(--ln)}
+.spec{margin:12px 0;border:1px solid var(--ln)}
+.spec div{display:flex;justify-content:space-between;gap:12px;padding:6px 10px;border-bottom:1px solid var(--ln)}.spec div:last-child{border:0}
+.spec span:first-child{color:var(--mut)}
+.lb{color:var(--mut);margin:12px 0 6px;font-size:11px;letter-spacing:.08em}
+.sz{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sz button{height:44px}.sz button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.msg{min-height:18px;color:var(--warn);margin-top:6px;font-size:11px}
+.wa{display:block;width:100%;height:52px;margin-top:8px;background:var(--fg);color:var(--bg);font-weight:700;letter-spacing:.04em;border-color:var(--fg)}
+.wa:active{opacity:.85}
+.alt{width:100%;height:44px;margin-top:8px}
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.li small{color:var(--mut);display:block}.li button{height:32px;padding:0 10px}
+.tot{display:flex;justify-content:space-between;font-weight:700;margin:12px 0}
+.pg{position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--fg);overflow:auto}
+.pg[hidden]{display:none}
+.pgb{display:flex;justify-content:space-between;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;border-bottom:1px solid var(--ln);position:sticky;top:0;background:var(--bg);z-index:2}
+.bk{height:36px;padding:0 12px;border-color:var(--fg)}
+.pgc{display:grid;gap:16px;padding:12px 12px 32px;max-width:1100px;margin:0 auto}
+.gal{display:grid;gap:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.row2 figure{position:relative;aspect-ratio:3/4;background:var(--ph)}
+.row2.cl figure{aspect-ratio:1}
+.row2 figcaption{position:absolute;left:6px;bottom:6px;background:var(--bg);border:1px solid var(--ln);padding:1px 6px;font-size:10px}
+.side h1{font-size:18px;letter-spacing:.02em}.side .pr{font-size:18px;margin-top:4px}
+.pg .alt{border-color:var(--fg)}
+.pg button:disabled{opacity:.35;cursor:not-allowed}
+.tabs{display:flex;margin-bottom:2px}.tabs button{flex:1;height:38px;border-color:var(--fg)}.tabs button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.v3{display:none;position:relative;aspect-ratio:4/5;background:var(--ph);border:1px solid var(--ln);touch-action:pan-y;overflow:hidden}
+.on3d .v3{display:block}.on3d .ph2{display:none}
+.v3 canvas{width:100%;height:100%;display:block;cursor:grab}
+.tl{position:absolute;left:8px;top:8px;font-size:10px;line-height:1.5;color:var(--mut);pointer-events:none}.tl b{color:var(--ok)}
+.vc{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:4px;padding:6px}
+.vc button{height:30px;padding:0 8px;font-size:10px;background:var(--bg);border-color:var(--fg)}
+.v3m{padding:40px 16px;color:var(--mut)}
+@media(min-width:860px){.pgc{grid-template-columns:1.4fr 1fr;align-items:start}.side{position:sticky;top:64px}}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}.sheet{inset:5dvh 50% auto auto;transform:translateX(50%);width:min(720px,92vw);max-height:90dvh;border:1px solid var(--fg)}@keyframes up{from{opacity:0}}}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="bar">
+    <div class="logo" aria-label="AMA">AMA</div>
+    <div class="ic">
+      <button id="tBtn" aria-label="Toggle light or dark mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg></button>
+      <button id="sBtn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      <button id="cBtn" aria-label="Open drop cart"><svg viewBox="0 0 24 24"><path d="M5 7h14l-1 13H6zM9 7a3 3 0 016 0"/></svg><span id="cnt">0</span></button>
+    </div>
+  </div>
+  <div class="srch" id="srch"><input id="q" type="search" placeholder="SEARCH NAME OR LOT" autocomplete="off"></div>
+  <nav class="cats" id="cats" aria-label="Categories"></nav>
+</header>
+
+<main>
+  <section class="promo" aria-label="Drop banner">
+    <div><b>DROP 01 // 1-OF-1 EXCLUSIVE</b><small>Single lots. No restock. Orders via WhatsApp.</small></div>
+    <i>LIVE</i>
+  </section>
+  <div class="meta"><span id="shown">30 LOTS</span><span>PRICES IN EGP</span></div>
+  <section class="grid" id="grid" aria-live="polite"></section>
+</main>
+
+<footer class="ft">
+  <b>AMA STORE // ARCHIVE</b>
+  <nav><a href="https://instagram.com/" target="_blank" rel="noopener">INSTAGRAM</a><a href="https://t.me/" target="_blank" rel="noopener">TELEGRAM</a><a href="https://tiktok.com/" target="_blank" rel="noopener">TIKTOK</a></nav>
+  <span>&copy; AMA. All lots are archive pieces.</span>
+</footer>
+
+<div class="pg" id="pg" hidden></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+
+<script>
+/* ---------- CONFIG ---------- */
+const WA = "201000000000";          // your WhatsApp number: country code + number, no "+"
+const IMG = (lot, side) => `img/${lot}-${side}.jpg`; // put real photos here: img/AMA-001-front.jpg, -back.jpg
+const SIZES = ["S","M","L","XL"];
+const USE_PHOTOS = false; // set true after you upload real photos to img/ (otherwise product illustrations are used)
+
+/* ---------- DATA (30 lots, generated) ---------- */
+const SHAPES = {
+  tee:  "-.5,1.5 -1.2,1.35 -2,.6 -1.7,.2 -1.2,.55 -1.2,-1.5 1.2,-1.5 1.2,.55 1.7,.2 2,.6 1.2,1.35 .5,1.5 .3,1.3 -.3,1.3",
+  long: "-.5,1.5 -1.2,1.35 -2.1,-.9 -1.65,-1 -1.2,0 -1.2,-1.5 1.2,-1.5 1.2,0 1.65,-1 2.1,-.9 1.2,1.35 .5,1.5 .3,1.3 -.3,1.3",
+  pants:"-1,1.6 1,1.6 1.15,-1.7 .1,-1.7 0,0 -.1,-1.7 -1.15,-1.7"
+};
+const CATS = {
+  TEES:    {s:"tee",  p:850,  f:"460 GSM heavyweight cotton jersey", fit:"Boxy, dropped shoulder", w:["Slab","Static","Vault","Index","Grid","Void","Relay","Cache"]},
+  CARGOS:  {s:"pants",p:1950, f:"Overdyed cotton ripstop",           fit:"Wide, six pocket",       w:["Overdye","Bellows","Tactical","Panel","Utility","Surplus"]},
+  DENIM:   {s:"pants",p:2250, f:"14oz raw selvedge denim",           fit:"Wide leg, unwashed",     w:["Raw Wide","Selvedge","Stack","Rinse","Waxed","Blackout"]},
+  HOODIES: {s:"long", p:1750, f:"520 GSM brushed fleece",            fit:"Oversized, heavy hood",  w:["Pressure","Heavy","Zip","Shell","Terminal"]},
+  JACKETS: {s:"long", p:2850, f:"Waxed cotton canvas",               fit:"Cropped boxy",           w:["Coach","Field","Work","Bomber","Quilt"]}
+};
+const PAL = {
+  TEES:[["BONE","#e6e4df"],["BLACK","#1a1a1a"],["ASH","#6b6b6b"],["OLIVE","#4a5a3a"]],
+  CARGOS:[["OLIVE","#4b5336"],["BLACK","#1a1a1a"],["SAND","#a89878"],["CHARCOAL","#3a3c3f"]],
+  DENIM:[["RAW INDIGO","#1d2a4a"],["BLACK","#161616"],["WASHED BLUE","#5d7391"],["GREY","#6b6f75"]],
+  HOODIES:[["BLACK","#1a1a1a"],["GRAPHITE","#55585c"],["ASH","#cfcfca"],["OLIVE","#4a5a3a"]],
+  JACKETS:[["BLACK","#1a1a1a"],["OLIVE","#4b5336"],["BROWN","#5a4331"],["NAVY","#1f2a44"]]
+};
+const items = [];
+Object.entries(CATS).forEach(([cat, c]) => c.w.forEach(w => {
+  const n = items.length + 1;
+  const left = (n * 7) % 11;
+  items.push({
+    id: n, cat, shape: c.s, color: PAL[cat][n % 4], fabric: c.f, fit: c.fit,
+    name: `${cat.slice(0, -1)} // ${w}`.toUpperCase(),
+    lot: `AMA-${String(n).padStart(3, "0")}`,
+    price: c.p + (n % 5) * 150,
+    left, status: left === 0 ? "SOLD OUT" : left < 4 ? `LAST ${left}` : "IN STOCK"
+  }); }));
+
+/* ---------- HELPERS ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const egp = n => n.toLocaleString("en-US") + " EGP";
+const esc = s => s.replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const placeholder = (it, side) => "data:image/svg+xml," + encodeURIComponent(garment(it, side, 0));
+/* men's garment illustrations, drawn in the same coordinates as the 3D silhouettes (y points down) */
+function garment(it, side, px) {
+  const P = SHAPES[it.shape].split(" ").map(p => p.split(",").map(Number)), xs = P.map(p => p[0]), ys = P.map(p => -p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), W = x1 - x0, H = y1 - y0;
+  const c = it.color[1], lum = parseInt(c.slice(1, 3), 16) * .3 + parseInt(c.slice(3, 5), 16) * .59 + parseInt(c.slice(5, 7), 16) * .11;
+  const sm = lum > 140 ? "#00000070" : "#ffffff55", tx = lum > 140 ? "#0b0b0b" : "#f2f2f2", back = side === "back";
+  const L = (a, b, c2, d2) => `M${a} ${b}L${c2} ${d2}`;
+  const T = (x, y, s) => `<text x="${x}" y="${y}" font-size="${s}" font-weight="700" font-family="monospace" text-anchor="middle" fill="${tx}" stroke="none">AMA</text>`;
+  let d = "", x = "";
+  if (it.shape !== "pants") {
+    d += L(-1.2, 1.3, 1.2, 1.3);
+    if (it.shape === "tee") d += L(-1.2, -1.35, -1.2, -.55) + L(1.2, -1.35, 1.2, -.55) + L(-1.9, -.5, -1.62, -.12) + L(1.9, -.5, 1.62, -.12);
+    else d += L(-1.2, -1.35, -1.2, 0) + L(1.2, -1.35, 1.2, 0) + L(-2.04, .7, -1.6, .8) + L(2.04, .7, 1.6, .8);
+    if (it.cat === "TEES") x += `<path d="M-.5 -1.5Q0 ${back ? -1.25 : -1.05} .5 -1.5" stroke-width=".12"/>` + (back ? T(0, -.3, .55) : T(.75, -.75, .17));
+    else if (it.cat === "HOODIES") x += back ? `<path d="M-.55 -1.5Q0 -.1 .55 -1.5Z" fill="#0003"/>` + T(0, .5, .5)
+      : `<path d="M-.5 -1.5Q0 -.55 .5 -1.5Z" fill="#0004"/><path d="${L(-.22, -.9, -.26, -.2) + L(.22, -.9, .26, -.2)}" stroke-width=".04"/><path d="M-.8 .35L.8 .35L1 1.2L-1 1.2Z"/>`;
+    else x += `<path d="M-.5 -1.5L0 -.9L.5 -1.5"/>` + (back ? `<path d="${L(-1.2, -.7, 1.2, -.7)}"/>` + T(0, .4, .35)
+      : `<path d="${L(0, -.9, 0, 1.5)}" stroke-dasharray=".06 .04"/><path d="${L(-.95, .5, -.5, .6) + L(.95, .5, .5, .6)}"/>`);
+  } else {
+    d += L(-1.03, -1.35, 1.03, -1.35) + L(-1.14, 1.55, -.09, 1.55) + L(1.14, 1.55, .09, 1.55);
+    if (back) x += `<path d="M-.85 -1L-.15 -1L-.2 -.35L-.5 -.2L-.8 -.35Z"/><path d="M.85 -1L.15 -1L.2 -.35L.5 -.2L.8 -.35Z"/>` + T(0, -1.55, .14);
+    else {
+      x += `<path d="${L(0, -1.6, 0, -.1)}"/><path d="M-1.02 -1.35Q-.7 -1 -.62 -.55M1.02 -1.35Q.7 -1 .62 -.55"/>`;
+      if (it.cat === "CARGOS") x += `<path d="M-1.06 .1h.5v.8h-.5zM.56 .1h.5v.8h-.5z${L(-1.06, .3, -.56, .3) + L(.56, .3, 1.06, .3)}"/>`;
+    }
+  }
+  const pts = P.map(([a2, b2]) => a2 + "," + (-b2)).join(" ");
+  let vb;
+  if (px) vb = `${x0} ${y0} ${W} ${H}`;
+  else if (side === "detail1") vb = `-.9 ${y0 + .05} 1.8 1.5`;
+  else if (side === "detail2") vb = `-.9 ${y1 - 1.4} 1.8 1.4`;
+  else { const w = Math.max(W + .6, (H + .8) * .75), h = w * 4 / 3; vb = `${x0 + W / 2 - w / 2} ${y0 + H / 2 - h / 2} ${w} ${h}`; }
+  const sh = px || side.startsWith("detail") ? "" : `<ellipse cx="0" cy="${y1 + .12}" rx="${W * .38}" ry=".09" fill="#000" opacity=".28"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}"${px ? ` width="${px}" height="${Math.round(px * H / W)}"` : ""}>
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+<pattern id="w" width=".05" height=".05" patternUnits="userSpaceOnUse"><path d="M0 0L.05 .05M.05 0L0 .05" stroke="#fff" stroke-opacity=".07" stroke-width=".008"/></pattern></defs>${sh}
+<polygon points="${pts}" fill="${c}" stroke="#888" stroke-opacity=".5" stroke-width=".02" stroke-linejoin="round"/>
+<polygon points="${pts}" fill="url(#w)"/><polygon points="${pts}" fill="url(#g)"/>
+<g fill="none" stroke="${sm}" stroke-width=".035" stroke-linecap="round"><path d="${d}" stroke-dasharray=".08 .05"/>${x}</g></svg>`;
+}
+const pic = (it, side) => `<img src="${USE_PHOTOS ? IMG(it.lot, side) : placeholder(it, side)}" data-id="${it.id}" data-side="${side}" alt="${esc(it.name)} ${side}" loading="lazy" decoding="async">`;
+document.addEventListener("error", e => {           // swap in a placeholder when a photo file is missing
+  const t = e.target; if (t.tagName !== "IMG" || !t.dataset.id) return;
+  t.src = placeholder(items[t.dataset.id - 1], t.dataset.side);
+}, true);
+
+/* ---------- STATE ---------- */
+let cat = "ALL", query = "", cart = [];
+try { cart = JSON.parse(localStorage.getItem("ama-cart") || "[]"); } catch (_) {}
+const save = () => { try { localStorage.setItem("ama-cart", JSON.stringify(cart)); } catch (_) {} $("#cnt").textContent = cart.length; };
+
+/* ---------- CATALOG ---------- */
+function renderCats() {
+  $("#cats").innerHTML = ["ALL", ...Object.keys(CATS)].map(c => `<button aria-pressed="${c === cat}" data-cat="${c}">${c}</button>`).join("");
+}
+function renderGrid() {
+  const list = items.filter(i => (cat === "ALL" || i.cat === cat) && (i.name + i.lot).toLowerCase().includes(query));
+  $("#shown").textContent = `${list.length} LOTS`;
+  $("#grid").innerHTML = list.length ? list.map(i => {
+    const cls = i.left === 0 ? "out" : i.left < 4 ? "low" : "";
+    return `<article class="card">
+      <div class="ph" data-open="${i.id}">${pic(i, "front")}${pic(i, "back")}
+        <span class="tag">${i.lot}</span><span class="tag st ${cls}">${i.status}</span>
+        <button class="fl" data-flip aria-label="Show other side">F/B</button></div>
+      <div class="info"><h3>${esc(i.name)}</h3><p>${i.fabric}</p>
+        <div class="row"><span class="pr">${egp(i.price)}</span>
+        <button class="add" data-open="${i.id}" aria-label="Quick add ${esc(i.name)}" ${i.left === 0 ? "disabled" : ""}>+</button></div></div></article>`;
+  }).join("") : `<p style="grid-column:1/-1;padding:32px 12px;background:var(--bg);color:var(--mut)">No lots match. Clear the search or pick another category.</p>`;
+}
+
+/* ---------- MODAL ---------- */
+let cur = null, size = null, m3 = false, T = null;
+function openItem(id) {
+  cur = items[id - 1]; size = null; m3 = false; T = null;
+  const i = cur, off = i.left === 0 ? "disabled" : "";
+  const fig = (side, cap) => `<figure>${pic(i, side)}<figcaption>${cap}</figcaption></figure>`;
+  $("#pg").innerHTML = `
+    <div class="pgb"><button class="bk" data-close>&larr; BACK</button><span>${i.lot} // ${i.status}</span></div>
+    <div class="pgc">
+      <div class="gal">
+        <div class="tabs"><button data-tab="photo" aria-pressed="true">PHOTOS</button><button data-tab="3d" aria-pressed="false">3D SPECIMEN</button></div>
+        <div class="ph2"><div class="row2">${fig("front", "FRONT")}${fig("back", "REAR")}</div>
+        <div class="row2 cl">${fig("detail1", "FABRIC CLOSE-UP")}${fig("detail2", "HEM DETAIL")}</div></div>
+        <div class="v3" id="v3"><canvas id="cv"></canvas><div class="tl" id="tl"></div>
+          <div class="vc"><button data-v="spin">[SPIN]</button><button data-v="in">[+]</button><button data-v="out">[-]</button><button data-v="reset">[RESET 0°]</button><button data-v="front">[ORTHO 01: FRONT]</button><button data-v="rear">[ORTHO 02: REAR]</button></div></div>
+      </div>
+      <div class="side">
+        <h1>${esc(i.name)}</h1><div class="pr">${egp(i.price)}</div>
+        <div class="spec"><div><span>COLOR</span><span>${i.color[0]}</span></div><div><span>FABRIC</span><span>${i.fabric}</span></div><div><span>FIT</span><span>${i.fit}</span></div><div><span>LOT</span><span>${i.lot}</span></div></div>
+        <div class="lb">SIZE</div>
+        <div class="sz">${SIZES.map(s => `<button data-size="${s}" aria-pressed="false">${s}</button>`).join("")}</div>
+        <div class="msg" id="msg" role="status"></div>
+        <button class="wa" data-wa ${off}>DIRECT ACQUISITION // <span lang="ar">حجز عبر واتساب</span></button>
+        <button class="alt" data-addcart ${off}>ADD TO DROP CART</button>
+      </div>
+    </div>`;
+  $("#pg").hidden = false; $("#pg").scrollTop = 0; document.body.style.overflow = "hidden";
+  history.pushState({ p: id }, "");
+}
+const hidePage = () => { $("#pg").hidden = true; document.body.style.overflow = ""; };
+window.addEventListener("popstate", hidePage);
+const closeAll = () => {
+  $("#ov").classList.remove("on");
+  if (!$("#pg").hidden) { history.state && history.state.p ? history.back() : hidePage(); }
+  else document.body.style.overflow = "";
+};
+const waLink = text => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+const needSize = () => { if (!size) { $("#msg").textContent = "Select a size first."; return true; } };
+
+/* ---------- CART ---------- */
+function openCart() {
+  const total = cart.reduce((s, c) => s + items[c.id - 1].price, 0);
+  $("#sheet").innerHTML = `
+    <div class="sh"><h2>DROP CART (${cart.length})</h2><button class="x" data-close aria-label="Close">X</button></div>
+    ${cart.length ? cart.map((c, k) => { const i = items[c.id - 1];
+      return `<div class="li"><div>${esc(i.name)}<small>${i.lot} / SIZE ${c.size} / ${egp(i.price)}</small></div><button data-rm="${k}">REMOVE</button></div>`; }).join("")
+      + `<div class="tot"><span>TOTAL</span><span>${egp(total)}</span></div>
+         <button class="wa" data-wa-cart>DIRECT ACQUISITION // <span lang="ar">حجز عبر واتساب</span></button>`
+      : `<p style="color:var(--mut);padding:20px 0">Cart is empty. Tap + on any lot to add it.</p>`}`;
+  $("#ov").classList.add("on"); document.body.style.overflow = "hidden";
+}
+
+/* ---------- EVENTS ---------- */
+document.addEventListener("click", e => {
+  const t = e.target.closest("button,[data-open]"); if (!t) { if (e.target.id === "ov") closeAll(); return; }
+  if (t.dataset.flip !== undefined) { t.parentElement.classList.toggle("rear"); e.stopPropagation(); return; }
+  if (t.dataset.cat) { cat = t.dataset.cat; renderCats(); renderGrid(); return; }
+  if (t.dataset.open) return openItem(+t.dataset.open);
+  if (t.dataset.close !== undefined) return closeAll();
+  if (t.dataset.size) { size = t.dataset.size; $("#msg").textContent = ""; document.querySelectorAll(".sz button").forEach(b => b.setAttribute("aria-pressed", b === t)); return; }
+  if (t.dataset.wa !== undefined) { if (needSize()) return;
+    const msg = `AMA STORE // ACQUISITION REQUEST\nITEM: ${cur.name}\nLOT: ${cur.lot}\nSIZE: ${size}\nPRICE: ${egp(cur.price)}`;
+    return window.open(waLink(msg), "_blank", "noopener"); }
+  if (t.dataset.addcart !== undefined) { if (needSize()) return;
+    cart.push({ id: cur.id, size }); save(); $("#msg").style.color = "var(--ok)"; $("#msg").textContent = "Added to drop cart."; return; }
+  if (t.dataset.rm) { cart.splice(+t.dataset.rm, 1); save(); return openCart(); }
+  if (t.dataset.waCart !== undefined) {
+    const lines = cart.map((c, k) => { const i = items[c.id - 1]; return `${k + 1}. ${i.name} / ${i.lot} / SIZE ${c.size} / ${egp(i.price)}`; });
+    const total = cart.reduce((s, c) => s + items[c.id - 1].price, 0);
+    return window.open(waLink(`AMA STORE // DROP ORDER\n${lines.join("\n")}\nTOTAL: ${egp(total)}`), "_blank", "noopener"); }
+  if (t.id === "tBtn") return setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
+  if (t.dataset.v) return T && T.cmd(t.dataset.v);
+  if (t.dataset.tab) {
+    const on = t.dataset.tab === "3d"; $(".gal").classList.toggle("on3d", on);
+    document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", b === t));
+    if (on && !m3) { m3 = true; mount3D(cur); } return;
+  }
+  if (t.id === "sBtn") { $("#srch").classList.toggle("on"); if ($("#srch").classList.contains("on")) $("#q").focus(); return; }
+  if (t.id === "cBtn") return openCart();
+});
+$("#q").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); renderGrid(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
+
+/* ---------- THEME ---------- */
+function setTheme(m) {
+  document.documentElement.dataset.theme = m;
+  try { localStorage.setItem("ama-theme", m); } catch (_) {}
+  $("meta[name=theme-color]").content = m === "light" ? "#ffffff" : "#0B0B0B";
+}
+let saved = "dark"; try { saved = localStorage.getItem("ama-theme") || "dark"; } catch (_) {}
+setTheme(saved);
+
+/* ---------- 3D SPECIMEN (Three.js loads only when the 3D tab is opened) ---------- */
+const loadThree = () => window.THREE ? Promise.resolve() : new Promise((ok, no) => {
+  const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+});
+const svgTex = (svg, w) => new Promise(res => {
+  const im = new Image();
+  im.onload = () => { const c = document.createElement("canvas"); c.width = w; c.height = Math.round(w * im.naturalHeight / im.naturalWidth) || w;
+    c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); const t = new THREE.CanvasTexture(c); t.anisotropy = 4; res(t); };
+  im.src = "data:image/svg+xml," + encodeURIComponent(svg);
+});
+async function mount3D(it) {
+  const box = $("#v3"), cv = $("#cv");
+  try { await loadThree(); } catch (_) { box.insertAdjacentHTML("afterbegin", '<p class="v3m">3D needs an internet connection to load Three.js.</p>'); return; }
+  const P = SHAPES[it.shape].split(" ").map(p => p.split(",").map(Number));
+  const x0 = Math.min(...P.map(p => p[0])), y0 = Math.min(...P.map(p => p[1]));
+  const W = Math.max(...P.map(p => p[0])) - x0, H = Math.max(...P.map(p => p[1])) - y0, D = .34, K = 2 * Math.tan(Math.PI * 16 / 180);
+  const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); R.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const S = new THREE.Scene(), C = new THREE.PerspectiveCamera(32, 1, .1, 60), G = new THREE.Group(); S.add(G);
+  S.add(new THREE.AmbientLight(0xffffff, .7));
+  [[2, 3, 5], [-2, 2, -5]].forEach(([x, y, z]) => { const l = new THREE.DirectionalLight(0xffffff, .6); l.position.set(x, y, z); S.add(l); });
+  const sh = new THREE.Shape(); P.forEach(([x, y], k) => k ? sh.lineTo(x, y) : sh.moveTo(x, y));
+  const body = new THREE.ExtrudeGeometry(sh, { depth: D, bevelEnabled: false });
+  const mid = new THREE.Mesh(body, new THREE.MeshStandardMaterial({ color: it.color[1], roughness: .95 })); mid.position.z = -D / 2; G.add(mid);
+  const edge = new THREE.LineSegments(new THREE.EdgesGeometry(body, 30), new THREE.LineBasicMaterial({ color: 0x999999, transparent: true, opacity: .5 })); edge.position.z = -D / 2; G.add(edge);
+  for (const side of ["front", "back"]) {
+    const tex = await svgTex(garment(it, side, 1024), 1024), geo = new THREE.ShapeGeometry(sh), pos = geo.attributes.position, uv = geo.attributes.uv;
+    for (let k = 0; k < pos.count; k++) uv.setXY(k, (pos.getX(k) - x0) / W, (pos.getY(k) - y0) / H);
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex, roughness: .95 }));
+    m.position.z = side === "front" ? D / 2 + .003 : -D / 2 - .003; if (side === "back") m.rotation.y = Math.PI; G.add(m);
+  }
+  let ry = 0, rx = 0, tz = 1, spin = false, snap = null, drag = null, fit = 8, fr = 0;
+  const size3 = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; R.setSize(w, h, false); C.aspect = w / h; C.updateProjectionMatrix(); fit = Math.max(6.2, W * 1.15 / (w / h) / K, H * 1.25 / K); };
+  size3(); C.position.z = fit; new ResizeObserver(size3).observe(box);
+  const near = a => Math.round((ry - a) / (2 * Math.PI)) * 2 * Math.PI + a;
+  T = { cmd: k => {
+    if (k === "spin") { spin = !spin; snap = null; } else if (k === "in") tz = Math.max(.5, tz / 1.2); else if (k === "out") tz = Math.min(1.6, tz * 1.2);
+    else if (k === "reset") { snap = near(0); rx = 0; tz = 1; spin = false; } else if (k === "front") snap = near(0); else if (k === "rear") snap = near(Math.PI);
+  } };
+  cv.onpointerdown = e => { drag = e.clientX; snap = null; cv.setPointerCapture(e.pointerId); };
+  cv.onpointermove = e => { if (drag != null) { ry += (e.clientX - drag) * .01; drag = e.clientX; } };
+  cv.onpointerup = cv.onpointercancel = () => { drag = null; };
+  const tick = () => {
+    if (!document.body.contains(cv) || $("#pg").hidden) { R.dispose(); T = null; return; }
+    if (box.offsetParent) {
+      if (spin && drag == null) ry += .01;
+      if (snap != null && drag == null) { ry += (snap - ry) * .12; if (Math.abs(snap - ry) < .002) { ry = snap; snap = null; } }
+      G.rotation.set(rx, ry, 0); C.position.z += (fit * tz - C.position.z) * .15; R.render(S, C);
+      if (++fr % 6 === 0) { const deg = String(Math.round(((ry % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) * 180 / Math.PI) % 360).padStart(3, "0");
+        $("#tl").innerHTML = `<b>3D TELEMETRY LIVE</b><br>POS [0.0, 0.0, ${C.position.z.toFixed(1)}]<br>ROT ${deg}&deg;<br>${it.fabric}<br>${it.lot}`; }
+    }
+    requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+renderCats(); renderGrid(); save();
+</script>
+</body>
+</html>
